@@ -34,10 +34,10 @@ dist/                   构建产物，运行构建命令后生成
 
 ## 本地开发
 
-先安装依赖：
+建议使用与 GitHub Pages 工作流一致的 Node.js 22，并从已有锁文件安装依赖：
 
 ```bash
-npm install
+npm ci
 ```
 
 启动开发服务器：
@@ -170,7 +170,7 @@ featured: false
 旧压缩包保留在：
 
 ```text
-reference_materials/inbox/coolcheng-master.zip
+reference_materials/code/coolcheng_legacy_static/coolcheng-master.zip
 ```
 
 旧静态站点解压到：
