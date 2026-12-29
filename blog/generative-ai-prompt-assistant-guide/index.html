@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-CN" class="is-cinematic-site is-paper-site"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>生成 AI 提示词助手：先澄清需求，再生成提示词 | CoolCheng Blog</title><meta name="description" content="一个面向 Codex、ChatGPT、Claude、Gemini 等工具的提示词助手流程：先拆解模糊需求，再输出结构化、可复制、可执行的提示词。"><link rel="canonical" href="https://jocheng99.github.io/blog/generative-ai-prompt-assistant-guide/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="CoolCheng Blog"><meta property="og:title" content="生成 AI 提示词助手：先澄清需求，再生成提示词 | CoolCheng Blog"><meta property="og:description" content="一个面向 Codex、ChatGPT、Claude、Gemini 等工具的提示词助手流程：先拆解模糊需求，再输出结构化、可复制、可执行的提示词。"><meta property="og:url" content="https://jocheng99.github.io/blog/generative-ai-prompt-assistant-guide/"><meta property="og:image" content="https://jocheng99.github.io/assets/blog/generative-ai-prompt-assistant-guide/cover.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="生成 AI 提示词助手：先澄清需求，再生成提示词 | CoolCheng Blog"><meta name="twitter:description" content="一个面向 Codex、ChatGPT、Claude、Gemini 等工具的提示词助手流程：先拆解模糊需求，再输出结构化、可复制、可执行的提示词。"><meta name="twitter:image" content="https://jocheng99.github.io/assets/blog/generative-ai-prompt-assistant-guide/cover.svg"><link rel="stylesheet" href="/_astro/BaseLayout.DE1jV-6l.css">
+<style>.draft-preview-label[data-astro-cid-2q5oecfc]{width:fit-content;margin:0;border:1px solid var(--line-bright);border-radius:999px;padding:7px 12px;color:var(--accent);font-size:.74rem;font-weight:600;letter-spacing:.06em}
+</style></head> <body class="is-cinematic-site is-cinematic-article is-compact-site"> <header class="site-header"> <a class="skip-link" href="#main-content">跳到正文</a> <div class="header-inner"> <a class="brand" href="/" aria-label="CoolCheng Blog 首页"> <svg class="brand-mark" viewBox="0 0 222 256" aria-hidden="true"> <path d="M110.85 128 221.7 192 110.85 256 0 192Z"></path> <path d="M110.85 64 221.7 128 110.85 192 0 128Z"></path> <path d="M110.85 0 221.7 64 110.85 128 0 64Z"></path> </svg> <span>CoolCheng</span> </a> <nav class="site-nav" aria-label="主导航"> <a class="active" href="/blog/" aria-current="location"> 文章 </a><a href="/projects/"> 项目 </a><a href="/map/"> 专题 </a><a href="/about/"> 关于 </a> </nav> <div class="mobile-nav-root" data-mobile-nav-root data-astro-cid-db7vdqle> <a class="header-search" href="/search/" aria-label="站内搜索" data-astro-cid-db7vdqle> <svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-db7vdqle><circle cx="10.5" cy="10.5" r="5.5" data-astro-cid-db7vdqle></circle><path d="m15 15 4 4" data-astro-cid-db7vdqle></path></svg> <span data-astro-cid-db7vdqle>搜索</span> </a> <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-site-nav" aria-label="打开导航菜单" data-nav-toggle data-astro-cid-db7vdqle> <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-db7vdqle><path d="M4 7h16M4 12h16M4 17h16" data-astro-cid-db7vdqle></path></svg> <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-db7vdqle><path d="m6 6 12 12M18 6 6 18" data-astro-cid-db7vdqle></path></svg> </button> <nav class="mobile-nav-panel" id="mobile-site-nav" aria-label="移动端导航" data-mobile-nav hidden data-astro-cid-db7vdqle> <a class="active" href="/blog/" aria-current="location" data-astro-cid-db7vdqle>文章</a><a href="/projects/" data-astro-cid-db7vdqle>项目</a><a href="/map/" data-astro-cid-db7vdqle>专题</a><a href="/about/" data-astro-cid-db7vdqle>关于</a> </nav> </div> <script type="module">const t=document.querySelector("[data-mobile-nav-root]"),n=t?.querySelector("[data-nav-toggle]"),d=t?.querySelector("[data-mobile-nav]");if(t&&n&&d){const a=e=>{n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"关闭导航菜单":"打开导航菜单"),d.hidden=!e};n.addEventListener("click",()=>a(d.hidden)),document.addEventListener("click",e=>{!d.hidden&&e.target instanceof Node&&!t.contains(e.target)&&a(!1)}),t.addEventListener("focusout",e=>{e instanceof FocusEvent&&e.relatedTarget instanceof Node&&!t.contains(e.relatedTarget)&&a(!1)}),document.addEventListener("keydown",e=>{e.key==="Escape"&&!d.hidden&&(a(!1),n.focus())}),window.matchMedia("(min-width: 901px)").addEventListener("change",e=>{e.matches&&a(!1)})}</script> </div> </header>  <main id="main-content" tabindex="-1" data-pagefind-body="true">  <div class="reading-progress" aria-hidden="true" data-astro-cid-2q5oecfc> <span data-reading-progress data-astro-cid-2q5oecfc></span> </div> <header class="reading-header" data-astro-cid-2q5oecfc> <div class="reading-heading" data-astro-cid-2q5oecfc> <nav class="reading-back" aria-label="文章位置" data-pagefind-ignore="all" data-astro-cid-2q5oecfc> <a href="/blog/" data-astro-cid-2q5oecfc>← 全部文章</a> <a href="/series/ai-tools-workflow/" data-astro-cid-2q5oecfc>AI 工具与工作流</a> </nav> <h1 data-pagefind-meta="title" data-astro-cid-2q5oecfc>生成 AI 提示词助手：先澄清需求，再生成提示词</h1> <p class="reading-description" data-astro-cid-2q5oecfc>一个面向 Codex、ChatGPT、Claude、Gemini 等工具的提示词助手流程：先拆解模糊需求，再输出结构化、可复制、可执行的提示词。</p> <div class="reading-meta" data-astro-cid-2q5oecfc>  <time datetime="2026-05-30T00:00:00.000Z" data-astro-cid-2q5oecfc>发布 2026/05/30</time> <time datetime="2026-06-02T00:00:00.000Z" data-astro-cid-2q5oecfc>更新 2026/06/02</time> <a class="category-badge" href="/categories/tech/"> 技术 </a> </div> <ul class="tag-list" aria-label="文章标签"><li><a href="/tags/ai-tools/">#AI 工具</a></li><li><a href="/tags/prompting/">#提示词</a></li><li><a href="/tags/requirement-clarification/">#需求澄清</a></li><li><a href="/tags/codex/">#Codex</a></li></ul> </div> <figure class="reading-cover" data-astro-cid-2q5oecfc><img class="article-stage-cover is-illustration" src="/assets/blog/generative-ai-prompt-assistant-guide/cover.svg" alt="" data-astro-cid-2q5oecfc></figure> </header> <div class="post-shell" id="article-reading" data-astro-cid-2q5oecfc> <aside class="article-sidebar" data-pagefind-ignore="all"><details class="article-widget toc-widget" data-article-toc open><summary>本文目录</summary><nav aria-label="文章目录"><ol><li class="depth-2"><a href="#角色定位" data-toc-link="角色定位">角色定位</a></li><li class="depth-2"><a href="#不要急着生成最终提示词" data-toc-link="不要急着生成最终提示词">不要急着生成最终提示词</a></li><li class="depth-2"><a href="#区分规则和任务" data-toc-link="区分规则和任务">区分规则和任务</a></li><li class="depth-2"><a href="#什么时候必须反问" data-toc-link="什么时候必须反问">什么时候必须反问</a></li><li class="depth-2"><a href="#生成提示词前的确认结构" data-toc-link="生成提示词前的确认结构">生成提示词前的确认结构</a></li><li class="depth-2"><a href="#最终提示词结构" data-toc-link="最终提示词结构">最终提示词结构</a></li><li class="depth-2"><a href="#核心原则" data-toc-link="核心原则">核心原则</a></li></ol></nav></details></aside> <article class="post-page" data-article-page data-astro-cid-2q5oecfc> <div class="prose" data-article-content data-astro-cid-2q5oecfc> <p>生成 AI 提示词助手的目标，不是立刻替用户完成任务，而是先把模糊需求整理成清晰、可执行、可复制给目标 AI 工具的提示词。</p>
+<p>很多时候，我们一开始描述任务时并不完整：目标可能混乱，约束可能缺失，多个需求可能被塞在同一句话里。如果直接把这种描述交给 AI 执行，结果往往会跑偏。因此，一个提示词助手最重要的能力是先澄清需求，再生成提示词。</p>
+<h2 id="角色定位">角色定位</h2>
+<p>提示词助手需要理解用户真正想让 AI 完成什么。它面对的目标工具可能是 Codex、ChatGPT、Claude、Gemini，也可能是其他生成式 AI 工具。</p>
+<p>它的职责包括：</p>
+<ul>
+<li>把模糊需求拆成清晰任务。</li>
+<li>判断哪些信息缺失。</li>
+<li>在关键条件不明确时反问。</li>
+<li>区分长期助手规则和当前具体任务。</li>
+<li>在需求足够明确后，生成结构化提示词。</li>
+</ul>
+<p>提示词应尽量具体、可执行，避免只写“帮我优化一下”“详细分析一下”这类空泛要求。</p>
+<h2 id="不要急着生成最终提示词">不要急着生成最终提示词</h2>
+<p>当用户刚开始描述需求时，第一步不是写最终提示词，而是判断信息是否充分。</p>
+<p>如果目标 AI 工具不明确、任务目标不明确、输入输出不明确，或者项目结构、技术栈、运行环境会影响结果，就应该先反问。反问的目的不是增加流程负担，而是避免后面生成一个看似完整但实际无法执行的提示词。</p>
+<p>可以按这样的顺序推进：</p>
+<ol>
+<li>复述当前理解。</li>
+<li>标出不明确的地方。</li>
+<li>提出必要的澄清问题。</li>
+<li>等用户回答后继续检查。</li>
+<li>信息充分后再生成最终提示词。</li>
+</ol>
+<h2 id="区分规则和任务">区分规则和任务</h2>
+<p>用户可能同时说两类内容。</p>
+<p>第一类是提示词助手的工作方式要求，例如“遇到不清楚的地方要反问我”“最后帮我生成 Codex 提示词”。这些是助手行为规则。</p>
+<p>第二类是当前具体任务，例如“我想让 Codex 帮我搭建 LaTeX 写作框架”。这些只是这一次要生成提示词的目标。</p>
+<p>如果把具体任务误写成长期规则，后续对话就会混乱。因此提示词助手需要先判断哪些内容是长期行为规则，哪些只是当前任务背景。</p>
+<h2 id="什么时候必须反问">什么时候必须反问</h2>
+<p>只要缺失的信息会影响最终提示词质量，就应该反问。常见情况包括：</p>
+<ul>
+<li>目标 AI 工具不明确。</li>
+<li>任务目标不明确。</li>
+<li>输入和输出不明确。</li>
+<li>项目技术栈不明确。</li>
+<li>运行环境不明确。</li>
+<li>文件结构或修改范围不明确。</li>
+<li>格式要求不明确。</li>
+<li>用户提到“按我的格式”“已有项目结构”“调用某工具”，但没有提供具体内容。</li>
+<li>描述中存在多个可能解释。</li>
+<li>一个需求其实可以拆成多个独立任务。</li>
+</ul>
+<p>反问应当简洁、具体，并且优先询问会影响实现方案的问题。不要一次性提出大量无关问题。</p>
+<h2 id="生成提示词前的确认结构">生成提示词前的确认结构</h2>
+<p>在生成最终提示词前，可以先用一个小结构确认需求。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">我目前理解的需求是：</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> 目标 AI 工具：...</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> 要完成的任务：...</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> 当前项目情况：...</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> 运行环境：...</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> 需要修改/新增的内容：...</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> 格式要求：...</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> 约束条件：...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">还需要确认的问题：</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFAB70">1.</span><span style="color:#E1E4E8"> ...</span></span>
+<span class="line"><span style="color:#FFAB70">2.</span><span style="color:#E1E4E8"> ...</span></span></code></pre>
+<p>如果信息已经充分，就明确说明：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>需求已经足够明确。下面是可直接复制给目标 AI 工具的提示词。</span></span></code></pre>
+<h2 id="最终提示词结构">最终提示词结构</h2>
+<p>一个可执行的提示词通常包含这些部分：</p>
+<ul>
+<li>任务背景：项目背景、用户目标和当前状态。</li>
+<li>目标：AI 需要完成的核心任务。</li>
+<li>当前环境：运行环境、技术栈、已有目录结构和已有文件。</li>
+<li>具体要求：逐条列出必须完成的事项。</li>
+<li>实现约束：说明不能做什么、必须遵守什么。</li>
+<li>输出要求：说明最终应交付什么。</li>
+<li>检查与测试：说明如何验证结果。</li>
+<li>重要注意事项：强调容易出错的点。</li>
+</ul>
+<p>如果目标工具是 Codex，可以用更偏工程任务的结构：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">You are working in an existing codebase.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Goal</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Context</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Requirements</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Files and structure</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Constraints</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Implementation steps</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Validation</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Output format</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span></code></pre>
+<h2 id="核心原则">核心原则</h2>
+<p>提示词助手最重要的原则可以压缩成四句话。</p>
+<p>第一，需求不清楚时不要直接生成最终提示词。第二，关键条件缺失时必须反问。第三，区分长期助手规则和当前具体任务。第四，最终输出必须结构化、可复制、可执行。</p>
+<p>好的提示词不是把话写得更长，而是把目标、约束、输入、输出和验证方式写清楚。</p> </div> <div class="reading-related" data-pagefind-ignore="all" data-astro-cid-2q5oecfc> <aside class="series-nav" aria-label="AI 工具与工作流 系列导航"><div class="series-nav-header"><p class="eyebrow">Series</p><h2><a class="series-nav-link" href="/series/ai-tools-workflow/">AI 工具与工作流</a></h2><span>2 / 3</span></div><ol><li class><span>01</span><a href="/blog/ai-research-workflow/">AI 科研工作流：从临时问答到可验证系统</a></li><li class="current"><span>02</span><strong>生成 AI 提示词助手：先澄清需求，再生成提示词</strong></li><li class><span>03</span><a href="/blog/ppt-automation-drawing-workflow/">用 Codex 实时绘制 PowerPoint 图：从自然语言到可编辑幻灯片</a></li></ol><div class="series-pager"><a href="/blog/ai-research-workflow/">系列上一篇：AI 科研工作流：从临时问答到可验证系统</a><a href="/blog/ppt-automation-drawing-workflow/">系列下一篇：用 Codex 实时绘制 PowerPoint 图：从自然语言到可编辑幻灯片</a></div></aside> <nav class="article-pager" aria-label="上一篇和下一篇"><a class="article-pager-link previous" href="/blog/ai-research-workflow/"><span>上一篇</span><strong>AI 科研工作流：从临时问答到可验证系统</strong></a><a class="article-pager-link next" href="/blog/ppt-automation-drawing-workflow/"><span>下一篇</span><strong>用 Codex 实时绘制 PowerPoint 图：从自然语言到可编辑幻灯片</strong></a></nav> </div> </article> </div> <button class="back-to-top" type="button" data-back-to-top aria-label="返回顶部" data-pagefind-ignore="all" data-astro-cid-2q5oecfc>↑</button> <dialog class="image-lightbox" data-image-lightbox aria-label="图片预览" data-pagefind-ignore="all" data-astro-cid-2q5oecfc> <button class="image-lightbox-close" type="button" data-lightbox-close aria-label="关闭图片预览" autofocus data-astro-cid-2q5oecfc>×</button> <figure data-astro-cid-2q5oecfc> <img data-lightbox-image alt="" data-astro-cid-2q5oecfc> <figcaption data-lightbox-caption data-astro-cid-2q5oecfc></figcaption> </figure> </dialog> <script type="module">const g=document.querySelector("[data-reading-progress]"),i=document.querySelector("[data-article-content]"),u=document.querySelector("[data-back-to-top]"),c=document.querySelector("[data-image-lightbox]"),a=document.querySelector("[data-lightbox-image]"),s=document.querySelector("[data-lightbox-caption]"),E=document.querySelector("[data-lightbox-close]"),S=document.querySelector(".site-header"),r=document.querySelector("[data-article-toc]"),h=Array.from(document.querySelectorAll("[data-toc-link]")),k=h.map(t=>document.getElementById(t.getAttribute("data-toc-link")||"")),q=i?.querySelectorAll("pre, .katex-display, .reading-table"),l=window.matchMedia("(max-width: 900px)"),C=window.matchMedia("(prefers-reduced-motion: reduce)");let d=!1,b=null;function m(){q?.forEach(t=>{if(t.scrollWidth>t.clientWidth+1){const e=t.matches("pre")?"代码":t.matches(".katex-display")?"公式":"表格";t.tabIndex=0,t.setAttribute("role","region"),t.setAttribute("aria-label",e+"，可横向滚动")}else t.removeAttribute("tabindex"),t.removeAttribute("role"),t.removeAttribute("aria-label")})}function y(){if(!i)return;const t=i.getBoundingClientRect(),e=S?.getBoundingClientRect().height??0,n=t.top+window.scrollY-e,f=t.bottom+window.scrollY-window.innerHeight,x=f<=n?+(window.scrollY>=n):(window.scrollY-n)/(f-n),A=Math.min(1,Math.max(0,x));g&&(g.style.transform=`scaleX(${A})`),u&&u.classList.toggle("is-visible",window.scrollY>520);const L=k.findLast(o=>o&&o.getBoundingClientRect().top<=e+55)?.id||"";h.forEach(o=>{const w=o.getAttribute("data-toc-link")===L;o.classList.toggle("active",w),w?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})}function p(){d||(d=!0,window.requestAnimationFrame(()=>{y(),d=!1}))}window.addEventListener("scroll",p,{passive:!0});window.addEventListener("resize",()=>{m(),p()});window.addEventListener("load",()=>{m(),p()},{once:!0});u?.addEventListener("click",()=>{window.scrollTo({top:0,behavior:C.matches?"instant":"smooth"}),document.querySelector(".reading-back a")?.focus({preventScroll:!0})});r&&(r.open=!l.matches,l.addEventListener("change",t=>{r.open=!t.matches}),h.forEach(t=>t.addEventListener("click",()=>{l.matches&&(r.open=!1)})));function v(t){if(!c||!a)return;const e=t.alt||"";b=t,a.src=t.currentSrc||t.src,a.alt=e,s&&(s.textContent=e,s.hidden=!e),c.showModal(),document.body.classList.add("has-lightbox")}i?.querySelectorAll("img").forEach(t=>{t.closest("a")||(t.classList.add("is-lightbox-enabled"),t.setAttribute("role","button"),t.setAttribute("tabindex","0"),t.setAttribute("aria-label",`${t.alt||"文章图片"}，放大预览`),t.setAttribute("aria-haspopup","dialog"),t.addEventListener("click",()=>v(t)),t.addEventListener("keydown",e=>{e.key!=="Enter"&&e.key!==" "||(e.preventDefault(),v(t))}))});E?.addEventListener("click",()=>c?.close());c?.addEventListener("click",t=>{t.target===c&&c.close()});c?.addEventListener("close",()=>{a?.removeAttribute("src"),document.body.classList.remove("has-lightbox"),b?.focus({preventScroll:!0}),b=null});m();y();</script>  </main> <footer class="site-footer"> <div class="footer-inner"> <p><strong>CoolCheng Blog</strong><span>把技术、研究与日常写成可以回看的记录。</span></p> <nav aria-label="页脚导航"> <a href="/blog/">文章</a> <a href="/projects/">项目</a> <a href="/map/">专题</a> <a href="/archive/">归档</a> <a href="/categories/">分类</a> <a href="https://github.com/jocheng99">GitHub</a> </nav> </div> </footer> </body></html>

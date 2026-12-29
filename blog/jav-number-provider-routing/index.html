@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN" class="is-cinematic-site is-paper-site"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JAV 番号识别与 provider 路由：把编号当作线索，而不是事实 | CoolCheng Blog</title><meta name="description" content="从媒体库自动化的角度整理番号提取、类型分类、provider 路由和字段合并原则，重点是降低误匹配、误覆盖和不可复核的风险。"><link rel="canonical" href="https://jocheng99.github.io/blog/jav-number-provider-routing/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><meta property="og:type" content="website"><meta property="og:site_name" content="CoolCheng Blog"><meta property="og:title" content="JAV 番号识别与 provider 路由：把编号当作线索，而不是事实 | CoolCheng Blog"><meta property="og:description" content="从媒体库自动化的角度整理番号提取、类型分类、provider 路由和字段合并原则，重点是降低误匹配、误覆盖和不可复核的风险。"><meta property="og:url" content="https://jocheng99.github.io/blog/jav-number-provider-routing/"><meta property="og:image" content="https://jocheng99.github.io/assets/blog/jav-number-provider-routing/server-racks.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="JAV 番号识别与 provider 路由：把编号当作线索，而不是事实 | CoolCheng Blog"><meta name="twitter:description" content="从媒体库自动化的角度整理番号提取、类型分类、provider 路由和字段合并原则，重点是降低误匹配、误覆盖和不可复核的风险。"><meta name="twitter:image" content="https://jocheng99.github.io/assets/blog/jav-number-provider-routing/server-racks.jpg"><link rel="stylesheet" href="/_astro/BaseLayout.DE1jV-6l.css">
+<style>.draft-preview-label[data-astro-cid-2q5oecfc]{width:fit-content;margin:0;border:1px solid var(--line-bright);border-radius:999px;padding:7px 12px;color:var(--accent);font-size:.74rem;font-weight:600;letter-spacing:.06em}
+</style></head> <body class="is-cinematic-site is-cinematic-article is-compact-site"> <header class="site-header"> <a class="skip-link" href="#main-content">跳到正文</a> <div class="header-inner"> <a class="brand" href="/" aria-label="CoolCheng Blog 首页"> <svg class="brand-mark" viewBox="0 0 222 256" aria-hidden="true"> <path d="M110.85 128 221.7 192 110.85 256 0 192Z"></path> <path d="M110.85 64 221.7 128 110.85 192 0 128Z"></path> <path d="M110.85 0 221.7 64 110.85 128 0 64Z"></path> </svg> <span>CoolCheng</span> </a> <nav class="site-nav" aria-label="主导航"> <a class="active" href="/blog/" aria-current="location"> 文章 </a><a href="/projects/"> 项目 </a><a href="/map/"> 专题 </a><a href="/about/"> 关于 </a> </nav> <div class="mobile-nav-root" data-mobile-nav-root data-astro-cid-db7vdqle> <a class="header-search" href="/search/" aria-label="站内搜索" data-astro-cid-db7vdqle> <svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-db7vdqle><circle cx="10.5" cy="10.5" r="5.5" data-astro-cid-db7vdqle></circle><path d="m15 15 4 4" data-astro-cid-db7vdqle></path></svg> <span data-astro-cid-db7vdqle>搜索</span> </a> <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-site-nav" aria-label="打开导航菜单" data-nav-toggle data-astro-cid-db7vdqle> <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-db7vdqle><path d="M4 7h16M4 12h16M4 17h16" data-astro-cid-db7vdqle></path></svg> <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-db7vdqle><path d="m6 6 12 12M18 6 6 18" data-astro-cid-db7vdqle></path></svg> </button> <nav class="mobile-nav-panel" id="mobile-site-nav" aria-label="移动端导航" data-mobile-nav hidden data-astro-cid-db7vdqle> <a class="active" href="/blog/" aria-current="location" data-astro-cid-db7vdqle>文章</a><a href="/projects/" data-astro-cid-db7vdqle>项目</a><a href="/map/" data-astro-cid-db7vdqle>专题</a><a href="/about/" data-astro-cid-db7vdqle>关于</a> </nav> </div> <script type="module">const t=document.querySelector("[data-mobile-nav-root]"),n=t?.querySelector("[data-nav-toggle]"),d=t?.querySelector("[data-mobile-nav]");if(t&&n&&d){const a=e=>{n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"关闭导航菜单":"打开导航菜单"),d.hidden=!e};n.addEventListener("click",()=>a(d.hidden)),document.addEventListener("click",e=>{!d.hidden&&e.target instanceof Node&&!t.contains(e.target)&&a(!1)}),t.addEventListener("focusout",e=>{e instanceof FocusEvent&&e.relatedTarget instanceof Node&&!t.contains(e.relatedTarget)&&a(!1)}),document.addEventListener("keydown",e=>{e.key==="Escape"&&!d.hidden&&(a(!1),n.focus())}),window.matchMedia("(min-width: 901px)").addEventListener("change",e=>{e.matches&&a(!1)})}</script> </div> </header>  <main id="main-content" tabindex="-1" data-pagefind-body="true">  <div class="reading-progress" aria-hidden="true" data-astro-cid-2q5oecfc> <span data-reading-progress data-astro-cid-2q5oecfc></span> </div> <header class="reading-header" data-astro-cid-2q5oecfc> <div class="reading-heading" data-astro-cid-2q5oecfc> <nav class="reading-back" aria-label="文章位置" data-pagefind-ignore="all" data-astro-cid-2q5oecfc> <a href="/blog/" data-astro-cid-2q5oecfc>← 全部文章</a> <a href="/series/media-library-automation/" data-astro-cid-2q5oecfc>媒体库整理与自动化</a> </nav> <h1 data-pagefind-meta="title" data-astro-cid-2q5oecfc>JAV 番号识别与 provider 路由：把编号当作线索，而不是事实</h1> <p class="reading-description" data-astro-cid-2q5oecfc>从媒体库自动化的角度整理番号提取、类型分类、provider 路由和字段合并原则，重点是降低误匹配、误覆盖和不可复核的风险。</p> <div class="reading-meta" data-astro-cid-2q5oecfc>  <time datetime="2026-06-02T00:00:00.000Z" data-astro-cid-2q5oecfc>发布 2026/06/02</time> <time datetime="2026-06-02T00:00:00.000Z" data-astro-cid-2q5oecfc>更新 2026/06/02</time> <a class="category-badge" href="/categories/tech/"> 技术 </a> </div> <ul class="tag-list" aria-label="文章标签"><li><a href="/tags/item-dnl4i/">#媒体库</a></li><li><a href="/tags/item-ceagx/">#元数据</a></li><li><a href="/tags/item-jfjrs/">#自动化</a></li><li><a href="/tags/item-d7ot2o/">#数据清洗</a></li></ul> </div> <figure class="reading-cover" data-astro-cid-2q5oecfc><img class="article-stage-cover" src="/assets/blog/jav-number-provider-routing/server-racks.jpg" alt="" data-astro-cid-2q5oecfc></figure> </header> <div class="post-shell" id="article-reading" data-astro-cid-2q5oecfc> <aside class="article-sidebar" data-pagefind-ignore="all"><details class="article-widget toc-widget" data-article-toc open><summary>本文目录</summary><nav aria-label="文章目录"><ol><li class="depth-2"><a href="#核心判断" data-toc-link="核心判断">核心判断</a></li><li class="depth-2"><a href="#建议保留的字段" data-toc-link="建议保留的字段">建议保留的字段</a></li><li class="depth-2"><a href="#常见编号类型" data-toc-link="常见编号类型">常见编号类型</a></li><li class="depth-2"><a href="#provider-路由要分层" data-toc-link="provider-路由要分层">provider 路由要分层</a></li><li class="depth-2"><a href="#厂商前缀只是-hint" data-toc-link="厂商前缀只是-hint">厂商前缀只是 hint</a></li><li class="depth-2"><a href="#字段合并顺序" data-toc-link="字段合并顺序">字段合并顺序</a></li><li class="depth-2"><a href="#落地实现顺序" data-toc-link="落地实现顺序">落地实现顺序</a></li><li class="depth-2"><a href="#复核清单" data-toc-link="复核清单">复核清单</a></li><li class="depth-2"><a href="#图片来源" data-toc-link="图片来源">图片来源</a></li><li class="depth-2"><a href="#参考资料" data-toc-link="参考资料">参考资料</a></li></ol></nav></details></aside> <article class="post-page" data-article-page data-astro-cid-2q5oecfc> <div class="prose" data-article-content data-astro-cid-2q5oecfc> <p>这篇文章讨论的是一个很具体的工程问题：当本地媒体库里存在大量以番号命名的文件时，自动化工具应该怎样识别编号、选择元数据 provider，并且避免把搜索结果误当成事实。</p>
+<p>这里的重点不是内容本身，也不是资源获取，而是媒体库整理中的数据治理。一个看起来很小的编号字段，背后可能对应作品品番、平台内容 ID、图片 CDN 线索、厂商官网路径、字幕或版本后缀。如果这些字段被混在一起，刮削结果就会出现错片、错封面、错厂商，甚至把低质量页面覆盖到主元数据里。</p>
+<h2 id="核心判断">核心判断</h2>
+<p>番号只能先当作线索，不能直接当作最终事实。</p>
+<p>一个比较稳的流程应该拆成两层。第一层是 <code>number extractor</code>，只负责从文件名、目录名或 NFO 里提取候选字符串。第二层是 <code>number classifier</code>，负责判断候选属于哪类编号，并决定后续 provider 路由。</p>
+<p>这样拆分以后，系统不会因为某个正则命中就直接进入错误 provider，也不会把 DMM/FANZA 的 <code>content_id</code>、FC2 平台 ID、CCBU/IPPA 编号和作品品番互相覆盖。每一类编号都应保留来源、置信度和复核原因。</p>
+<h2 id="建议保留的字段">建议保留的字段</h2>
+<p>一个只有 <code>number_guess</code> 的设计太薄。后续入库、检索和人工复核至少应该保留这些字段：</p>
+<div class="reading-table">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>字段</th><th>作用</th></tr></thead><tbody><tr><td><code>raw_number</code></td><td>从文件名、目录名或 NFO 中原样提取的候选</td></tr><tr><td><code>canonical_number</code></td><td>入库和展示用的标准编号，例如 <code>MIDA-649</code></td></tr><tr><td><code>search_number</code></td><td>provider 查询用编号，通常会去掉字幕、流出、修正版等后缀</td></tr><tr><td><code>number_family</code></td><td>编号类型，例如 <code>coded_jav</code>、<code>fc2_ppv</code>、<code>numeric_prefix</code></td></tr><tr><td><code>maker_hint</code></td><td>根据前缀推断出的厂商提示，只能低置信使用</td></tr><tr><td><code>suffix_flags</code></td><td>字幕、修正版、分集、版本等后缀标记</td></tr><tr><td><code>content_id_candidates_json</code></td><td>DMM/FANZA CID 或图片 CDN 候选，不能覆盖主番号</td></tr><tr><td><code>provider_profile</code></td><td>推荐 provider 顺序</td></tr><tr><td><code>confidence</code></td><td>识别置信度</td></tr><tr><td><code>review_reason</code></td><td>冲突、不确定或需要人工复核的原因</td></tr></tbody></table></div>
+<p>这组字段的价值在于可追溯。即使后续元数据错了，也能回头看出错误来自文件名识别、provider 搜索、详情页校验，还是字段合并阶段。</p>
+<h2 id="常见编号类型">常见编号类型</h2>
+<p>现有简单正则通常能识别 <code>MIDA-649</code>、<code>ABF-037</code>、<code>ADN-620</code> 这类“字母前缀 + 数字”的普通有码番号，但真实文件名会复杂很多。</p>
+<div class="reading-table">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>类型</th><th>示例</th><th>处理原则</th></tr></thead><tbody><tr><td>普通有码品番</td><td><code>MIDA-649</code>、<code>ADN-620</code>、<code>ABW-001</code></td><td>标准化成 <code>PREFIX-123</code>，走通用主元数据 provider，再进入详情页校验</td></tr><tr><td>官方紧凑品番</td><td><code>MIDA490</code>、<code>ADN620</code></td><td>和普通品番属于同一体系，展示可标准化，搜索可保留紧凑变体</td></tr><tr><td>DMM/FANZA CID</td><td><code>mida00649</code>、<code>118abw00001</code></td><td>只作为内容 ID 或图片线索，不能覆盖作品品番</td></tr><tr><td>数字前缀</td><td><code>200GANA-2998</code></td><td>单独归入 <code>numeric_prefix</code>，避免被普通字母前缀正则漏掉</td></tr><tr><td>FC2 / FC2-PPV</td><td><code>FC2-PPV-1234567</code></td><td>走 FC2 profile，不应先查普通番号站点</td></tr><tr><td>无码日期型</td><td><code>112619_001</code></td><td>只能先判断 family，具体站点必须由 provider 校验</td></tr><tr><td>HEYZO / TokyoHot</td><td><code>HEYZO-2998</code>、<code>n1234</code></td><td>走专用 provider，不并入通用厂商前缀表</td></tr><tr><td>纯数字组织号</td><td><code>010054</code></td><td>默认进入复核，不能直接当作单部作品品番</td></tr><tr><td>字幕或版本后缀</td><td><code>ABF-037-UC</code></td><td>搜索主番号，后缀写入 <code>suffix_flags</code></td></tr></tbody></table></div>
+<p>这里最容易犯的错，是把“格式像”当作“事实是”。例如纯数字可能只是组织编号，DMM CID 可能只是图片路线，字幕后缀也未必是官方品番的一部分。</p>
+<h2 id="provider-路由要分层">provider 路由要分层</h2>
+<p>provider 路由不应是一个固定列表从头查到尾，而应由 <code>number_family</code> 决定。</p>
+<p><img src="/assets/blog/jav-number-provider-routing/network-cables.jpg" alt="网络线缆，适合作为 provider 路由分层的隐喻"></p>
+<p>对普通有码番号，可以先走 JavLibrary 镜像、AVMOO 这类主元数据源，再按前缀把官网作为补充来源，最后用 DMM/FANZA CID 或 AVWikiDB 之类补图片和简介线索。对 FC2、HEYZO、TokyoHot 或日期型无码编号，则应该直接进入专用 profile。</p>
+<p>我更倾向于把 provider 分成四种角色：</p>
+<div class="reading-table">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>角色</th><th>作用</th><th>合并规则</th></tr></thead><tbody><tr><td>主元数据</td><td>番号、标题、演员、日期、厂牌、系列、标签</td><td>详情页编号严格匹配后才允许进入主字段</td></tr><tr><td>官方补充</td><td>官方标题、简介、发行信息、label</td><td>可提高简介和发行信息置信度，但仍要校验品番</td></tr><tr><td>图片线索</td><td>封面、样图、DMM CID、CDN 路线</td><td>只生成候选，不反向覆盖主番号</td></tr><tr><td>clue-only</td><td>论坛、资源页、低质量页面</td><td>只保留为辅助证据，不进入主字段</td></tr></tbody></table></div>
+<p>搜索结果页不能直接算命中。必须进入详情页以后，把页面中的标准化番号和 <code>search_number</code> 做严格匹配。只要出现 <code>number_mismatch</code>，该 provider 的字段就不应参与主元数据合并。</p>
+<h2 id="厂商前缀只是-hint">厂商前缀只是 hint</h2>
+<p>厂商前缀表很有诱惑力，因为它看起来能直接把 <code>MIDA</code>、<code>ADN</code>、<code>SSIS</code>、<code>ABW</code> 这类前缀映射到厂商或 label。但这个映射不稳定：公开表可能冲突，历史 label 可能迁移，同一前缀也可能在不同资料中被误归类。</p>
+<p>更稳的做法是把前缀写成 <code>maker_hint</code> 或 <code>provider_hint</code>。它可以影响搜索顺序，但不能直接写成最终厂商事实。真正可以提高置信度的，是详情页里的品番、maker、label、series、genre 和发布日期是否互相一致。</p>
+<h2 id="字段合并顺序">字段合并顺序</h2>
+<p>字段合并阶段需要比搜索阶段更保守。一个可用的规则是：</p>
+<ol>
+<li>先校验详情页番号是否匹配。</li>
+<li>再按 provider 角色决定字段能否进入主元数据。</li>
+<li>对标题、简介、标签、图片分别保存来源和语言。</li>
+<li>对冲突字段保留证据，不静默覆盖。</li>
+<li>对不确定项目生成人工复核原因。</li>
+</ol>
+<p><img src="/assets/blog/jav-number-provider-routing/cable-chaos.jpg" alt="混乱线缆，适合作为错误合并和人工复核的隐喻"></p>
+<p>例如，中文简介可以作为中文来源保存，但不能冒充日文原文。论坛线索可以说明资源或字幕状态，但不应覆盖作品标题、厂商和演员字段。图片 CDN 命中可以生成封面候选，但不能证明主番号正确。</p>
+<h2 id="落地实现顺序">落地实现顺序</h2>
+<p>我会把这类能力先放在研究阶段，而不是直接接入正式媒体盘。比较安全的实现顺序是：</p>
+<ol>
+<li>只实现 <code>classify_number(text)</code>，用小样本单元测试覆盖常见 family。</li>
+<li>把识别输出从单个 <code>number_guess</code> 扩展为 <code>raw_number</code>、<code>canonical_number</code>、<code>search_number</code>、<code>number_family</code> 和 <code>provider_profile</code>。</li>
+<li>在 scrape queue 中按 <code>provider_profile</code> 调整 provider 顺序，但保持 dry-run 和详情页严格校验。</li>
+<li>最后再进入落盘预览，确认不会移动、删除、重命名或写入媒体文件。</li>
+</ol>
+<p>这个顺序的关键是先验证分类和路由，不急着改真实库。媒体库整理最怕“看起来自动化成功”，但实际上把错误元数据批量写进去了。</p>
+<h2 id="复核清单">复核清单</h2>
+<p>每一次自动匹配完成前，我希望系统至少回答这些问题：</p>
+<ul>
+<li><code>canonical_number</code> 是从哪里来的？</li>
+<li>当前 provider 是否进入了详情页，而不是停在搜索结果页？</li>
+<li>页面里的标准化番号是否严格匹配？</li>
+<li><code>content_id</code> 是否只是辅助 ID？</li>
+<li>前缀映射是否只作为 hint 使用？</li>
+<li>中文简介、官方简介、聚合站简介是否分别保存来源？</li>
+<li>低质量线索是否被挡在主字段外？</li>
+<li>这次操作是否仍然停留在 dry-run 和预览阶段？</li>
+</ul>
+<p>如果这些问题没有答案，系统就不该把结果写入长期数据库，更不该修改真实媒体文件。</p>
+<h2 id="图片来源">图片来源</h2>
+<p>本文配图均为公开可用的中性技术图片，不涉及具体媒体内容：</p>
+<ul>
+<li>封面：Brett Sayles, Pexels, <a href="https://www.pexels.com/photo/server-racks-on-data-center-5408005/">Server Racks on Data Center</a></li>
+<li>路由图：Brett Sayles, Pexels, <a href="https://www.pexels.com/photo/white-and-blue-cables-2881229/">White and Blue Cables</a></li>
+<li>复核图：Paul Seling, Pexels, <a href="https://www.pexels.com/photo/black-and-red-corded-headphones-12266915/">Cables in a Server Rack</a></li>
+</ul>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li><a href="https://javinizer.gitbook.io/docs/using-javinizer/file-matching">Javinizer file matching 文档</a></li>
+<li><a href="https://javinizer.gitbook.io/docs">Javinizer 文档首页</a></li>
+<li><a href="https://skdesu.com/en/jav-codes-list/">Suki Desu: JAV code structure</a></li>
+<li><a href="https://getav.net/en/codes">GetAV: JAV prefix list</a></li>
+<li><a href="https://ccbu-search.com/ccbu-ippa-number/">CCBU/IPPA number explanation</a></li>
+</ul> </div> <div class="reading-related" data-pagefind-ignore="all" data-astro-cid-2q5oecfc>  <nav class="article-pager" aria-label="上一篇和下一篇"><span class="article-pager-empty">已经是最新文章</span><a class="article-pager-link next" href="/blog/cloud-radar-equation-notes/"><span>下一篇</span><strong>云雷达常用方程速记</strong></a></nav> </div> </article> </div> <button class="back-to-top" type="button" data-back-to-top aria-label="返回顶部" data-pagefind-ignore="all" data-astro-cid-2q5oecfc>↑</button> <dialog class="image-lightbox" data-image-lightbox aria-label="图片预览" data-pagefind-ignore="all" data-astro-cid-2q5oecfc> <button class="image-lightbox-close" type="button" data-lightbox-close aria-label="关闭图片预览" autofocus data-astro-cid-2q5oecfc>×</button> <figure data-astro-cid-2q5oecfc> <img data-lightbox-image alt="" data-astro-cid-2q5oecfc> <figcaption data-lightbox-caption data-astro-cid-2q5oecfc></figcaption> </figure> </dialog> <script type="module">const g=document.querySelector("[data-reading-progress]"),i=document.querySelector("[data-article-content]"),u=document.querySelector("[data-back-to-top]"),c=document.querySelector("[data-image-lightbox]"),a=document.querySelector("[data-lightbox-image]"),s=document.querySelector("[data-lightbox-caption]"),E=document.querySelector("[data-lightbox-close]"),S=document.querySelector(".site-header"),r=document.querySelector("[data-article-toc]"),h=Array.from(document.querySelectorAll("[data-toc-link]")),k=h.map(t=>document.getElementById(t.getAttribute("data-toc-link")||"")),q=i?.querySelectorAll("pre, .katex-display, .reading-table"),l=window.matchMedia("(max-width: 900px)"),C=window.matchMedia("(prefers-reduced-motion: reduce)");let d=!1,b=null;function m(){q?.forEach(t=>{if(t.scrollWidth>t.clientWidth+1){const e=t.matches("pre")?"代码":t.matches(".katex-display")?"公式":"表格";t.tabIndex=0,t.setAttribute("role","region"),t.setAttribute("aria-label",e+"，可横向滚动")}else t.removeAttribute("tabindex"),t.removeAttribute("role"),t.removeAttribute("aria-label")})}function y(){if(!i)return;const t=i.getBoundingClientRect(),e=S?.getBoundingClientRect().height??0,n=t.top+window.scrollY-e,f=t.bottom+window.scrollY-window.innerHeight,x=f<=n?+(window.scrollY>=n):(window.scrollY-n)/(f-n),A=Math.min(1,Math.max(0,x));g&&(g.style.transform=`scaleX(${A})`),u&&u.classList.toggle("is-visible",window.scrollY>520);const L=k.findLast(o=>o&&o.getBoundingClientRect().top<=e+55)?.id||"";h.forEach(o=>{const w=o.getAttribute("data-toc-link")===L;o.classList.toggle("active",w),w?o.setAttribute("aria-current","location"):o.removeAttribute("aria-current")})}function p(){d||(d=!0,window.requestAnimationFrame(()=>{y(),d=!1}))}window.addEventListener("scroll",p,{passive:!0});window.addEventListener("resize",()=>{m(),p()});window.addEventListener("load",()=>{m(),p()},{once:!0});u?.addEventListener("click",()=>{window.scrollTo({top:0,behavior:C.matches?"instant":"smooth"}),document.querySelector(".reading-back a")?.focus({preventScroll:!0})});r&&(r.open=!l.matches,l.addEventListener("change",t=>{r.open=!t.matches}),h.forEach(t=>t.addEventListener("click",()=>{l.matches&&(r.open=!1)})));function v(t){if(!c||!a)return;const e=t.alt||"";b=t,a.src=t.currentSrc||t.src,a.alt=e,s&&(s.textContent=e,s.hidden=!e),c.showModal(),document.body.classList.add("has-lightbox")}i?.querySelectorAll("img").forEach(t=>{t.closest("a")||(t.classList.add("is-lightbox-enabled"),t.setAttribute("role","button"),t.setAttribute("tabindex","0"),t.setAttribute("aria-label",`${t.alt||"文章图片"}，放大预览`),t.setAttribute("aria-haspopup","dialog"),t.addEventListener("click",()=>v(t)),t.addEventListener("keydown",e=>{e.key!=="Enter"&&e.key!==" "||(e.preventDefault(),v(t))}))});E?.addEventListener("click",()=>c?.close());c?.addEventListener("click",t=>{t.target===c&&c.close()});c?.addEventListener("close",()=>{a?.removeAttribute("src"),document.body.classList.remove("has-lightbox"),b?.focus({preventScroll:!0}),b=null});m();y();</script>  </main> <footer class="site-footer"> <div class="footer-inner"> <p><strong>CoolCheng Blog</strong><span>把技术、研究与日常写成可以回看的记录。</span></p> <nav aria-label="页脚导航"> <a href="/blog/">文章</a> <a href="/projects/">项目</a> <a href="/map/">专题</a> <a href="/archive/">归档</a> <a href="/categories/">分类</a> <a href="https://github.com/jocheng99">GitHub</a> </nav> </div> </footer> </body></html>
