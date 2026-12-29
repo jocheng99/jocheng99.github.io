@@ -4,7 +4,8 @@ on:
   push:
     branches:
       - master
-      - main
+    paths:
+      - .github/workflows/deploy-github-pages.yml
   workflow_dispatch:
 
 permissions:
@@ -20,29 +21,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Check out audited static release
         uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          ref: 7fee8de8441e8fe68df34cd8773884614456525a
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build static site and search index
-        run: npm run build:search
-        env:
-          ASTRO_TELEMETRY_DISABLED: "1"
-          SITE: https://jocheng99.github.io
-          BASE: /
+      - name: Package tracked site files for Pages
+        run: |
+          mkdir dist
+          git -c core.autocrlf=false archive HEAD | tar -x -C dist
+          test -f dist/index.html
+          test -f dist/.nojekyll
+          tar -C dist -cf "$RUNNER_TEMP/artifact.tar" .
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          path: dist
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          if-no-files-found: error
+          retention-days: 1
 
   deploy:
     environment:
